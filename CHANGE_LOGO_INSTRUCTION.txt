@@ -1,0 +1,71 @@
+==============================================================================
+  HOW TO CHANGE THE APP LOGO TO YOUR BRAIN IMAGE
+==============================================================================
+
+IMPORTANT: The logo is currently NOT changed because you need to save the 
+brain image file first!
+
+------------------------------------------------------------------------------
+QUICK METHOD (3 steps, 1 minute):
+------------------------------------------------------------------------------
+
+1. Save your brain logo image as:
+   E:\MindMirrorAI\user_logo.png
+   
+   (Right-click the brain image you provided → Save As → name it "user_logo.png")
+
+2. Run these commands:
+   cd E:\MindMirrorAI
+   pip install Pillow
+   python save_user_logo.py
+
+3. Rebuild the app:
+   .\gradlew.bat clean
+   .\gradlew.bat installDebug
+
+DONE! Your brain logo will appear everywhere in the app!
+
+------------------------------------------------------------------------------
+WHAT THE SCRIPT DOES:
+------------------------------------------------------------------------------
+
+The script (save_user_logo.py) will:
+✓ Read your user_logo.png file
+✓ Create 5 different sizes for Android (48px, 72px, 96px, 144px, 192px)
+✓ Save them in all the correct folders
+✓ Delete old .webp files
+✓ Use high-quality resizing
+
+------------------------------------------------------------------------------
+TO VERIFY IT WORKED:
+------------------------------------------------------------------------------
+
+After rebuilding, check:
+✓ Home screen icon - should show your brain logo
+✓ App drawer - should show your brain logo  
+✓ Inside app (top-left) - should show your brain logo
+✓ Home screen breathing circle - should show your brain logo
+
+------------------------------------------------------------------------------
+TROUBLESHOOTING:
+------------------------------------------------------------------------------
+
+If logo doesn't change:
+1. Make sure user_logo.png exists in E:\MindMirrorAI\
+2. Run: .\gradlew.bat clean
+3. Re-run: python save_user_logo.py
+4. Rebuild: .\gradlew.bat installDebug
+5. Uninstall app from device and reinstall
+
+------------------------------------------------------------------------------
+SUMMARY:
+------------------------------------------------------------------------------
+
+Current status: Logo NOT changed (still using old XML vector)
+What you need: Save your brain image as "user_logo.png" in project root
+Then run: python save_user_logo.py
+Then rebuild: .\gradlew.bat clean installDebug
+
+Your brain logo will then replace the old logo everywhere! 🧠✨
+
+==============================================================================
