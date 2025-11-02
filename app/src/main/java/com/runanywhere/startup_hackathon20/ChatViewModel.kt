@@ -73,15 +73,50 @@ class ChatViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 _statusMessage.value = "Loading model..."
+
+                // Check if model exists and is downloaded
+                val model = _availableModels.value.find { it.id == modelId }
+                if (model == null) {
+                    _statusMessage.value = "Error: Model not found. Please refresh the model list."
+                    android.util.Log.e(
+                        "ChatViewModel",
+                        "Model $modelId not found in available models"
+                    )
+                    return@launch
+                }
+
+                if (!model.isDownloaded) {
+                    _statusMessage.value = "Please download the model first before loading"
+                    android.util.Log.w(
+                        "ChatViewModel",
+                        "Attempted to load model $modelId that is not downloaded"
+                    )
+                    return@launch
+                }
+
+                android.util.Log.i(
+                    "ChatViewModel",
+                    "Attempting to load model: $modelId (downloaded: ${model.isDownloaded})"
+                )
+
                 val success = RunAnywhere.loadModel(modelId)
+
+                android.util.Log.i("ChatViewModel", "Load model result: $success")
+
                 if (success) {
                     _currentModelId.value = modelId
                     _statusMessage.value = "Model loaded! Ready to chat."
+                    android.util.Log.i("ChatViewModel", "Model loaded successfully: $modelId")
                 } else {
-                    _statusMessage.value = "Failed to load model"
+                    _statusMessage.value =
+                        "Failed to load model. Try redownloading or use a different model."
+                    android.util.Log.e("ChatViewModel", "Failed to load model: $modelId")
                 }
             } catch (e: Exception) {
-                _statusMessage.value = "Error loading model: ${e.message}"
+                val errorMsg = "Error loading model: ${e.message}"
+                _statusMessage.value = errorMsg
+                android.util.Log.e("ChatViewModel", errorMsg, e)
+                e.printStackTrace()
             }
         }
     }
